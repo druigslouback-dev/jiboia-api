@@ -1,0 +1,29 @@
+history
+    1  python --version
+    2  pip install -r requirements.txt
+    3  python install pip
+    4  pip --version
+    5  pip --version --version
+    6  python -m venv .venv
+    7  source .venv/bin/activate
+    8  source .venv/Scripts/activate
+    9  source .venv/Scripts/pip3.exe 
+   10  pip3.exe 
+   11  pip3.exe -V
+   12  pip install -r requirements.txt
+   13  py -3.12 -m venv .venv
+   14  source .venv/Scripts/deactivate.bat 
+   15  source .venv/Scripts/deactivate
+   16  source .venv/Scripts/deactivate.bat 
+   17   .venv/Scripts/deactivate.bat 
+   18  py -3.12 -m venv .venv
+   19  py install 3.12
+   20  pip install -r requirements.txt
+   21  pip install -r requirements.txt
+   22  python -m pip install --upgrade pip
+   23  pip install -r requirements.txt
+   24  py -3.12 -m venv .venv
+   25  pip install -r requirements.txt
+   26  deactivate
+   27  cat history >> touch commands.txt
+   28  history
