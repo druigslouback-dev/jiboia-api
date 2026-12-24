@@ -2,8 +2,9 @@ import json
 import os
 import time
 from typing import Optional
-
 import requests
+
+
 from google.oauth2 import service_account
 from googleapiclient.discovery import build
 from pydantic import BaseModel, Field, HttpUrl
@@ -103,7 +104,7 @@ def run_poster() -> dict:
 
     payload = PublishPayload(
         ig_user_id=os.environ["IG_USER_ID"],
-        image_url=image_url,
+        image_url=HttpUrl(image_url),
         caption=build_caption(target["name"]),
         access_token=os.environ["IG_ACCESS_TOKEN"],
     )
