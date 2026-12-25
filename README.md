@@ -13,21 +13,21 @@ O projeto foi criado para selecionar uma imagem por vez, publicar a imagem no In
 
 - [Como funciona](#como-funciona)
 - [Estrutura do projeto](#estrutura-do-projeto)
-- [Fluxo completo de execução](#fluxo-completo-de-execução)
-- [Detalhamento dos módulos](#detalhamento-dos-módulos)
+- [Fluxo completo de execução](#fluxo-completo-de-execu%C3%A7%C3%A3o)
+- [Detalhamento dos módulos](#detalhamento-dos-m%C3%B3dulos)
 - [API FastAPI](#api-fastapi)
-- [Automação com GitHub Actions](#automação-com-github-actions)
-- [Variáveis de ambiente](#variáveis-de-ambiente)
-- [Google Drive](#google-drive)
+- [Automação com GitHub Actions](#automa%C3%A7%C3%A3o-com-github-actions)
+- [Variáveis de ambiente](#vari%C3%A1veis-de-ambiente)
+- [Google ](#google-drive)Drive
 - [Instagram e Meta](#instagram-e-meta)
-- [Instalação local](#instalação-local)
-- [Execução local](#execução-local)
+- [Instalação local](#instala%C3%A7%C3%A3o-local)
+- [Execução local](#execu%C3%A7%C3%A3o-local)
 - [Deploy da API](#deploy-da-api)
-- [Dependências](#dependências)
+- [Dependências](#depend%C3%AAncias)
 - [Respostas esperadas](#respostas-esperadas)
-- [Segurança](#segurança)
+- [Segurança](#seguran%C3%A7a)
 - [Erros e falhas](#erros-e-falhas)
-- [Limitações conhecidas](#limitações-conhecidas)
+- [Limitações conhecidas](#limita%C3%A7%C3%B5es-conhecidas)
 - [Boas melhorias futuras](#boas-melhorias-futuras)
 
 ---
@@ -36,15 +36,15 @@ O projeto foi criado para selecionar uma imagem por vez, publicar a imagem no In
 
 O fluxo principal é:
 
-1. O aplicativo obtém os IDs das duas pastas do Google Drive e as credenciais da conta de serviço.
-2. Conecta à API do Google Drive.
-3. Consulta a pasta de fila.
-4. Localiza o arquivo JPEG ou PNG criado há mais tempo.
-5. Gera uma legenda a partir do nome do arquivo.
-6. Monta uma URL pública de download do Google Drive.
-7. Envia essa URL e a legenda para a Graph API da Meta.
-8. Cria um container de mídia no Instagram.
-9. Aguarda cinco segundos para a Meta processar a imagem.
+ 1. O aplicativo obtém os IDs das duas pastas do Google Drive e as credenciais da conta de serviço.
+ 2. Conecta à API do Google Drive.
+ 3. Consulta a pasta de fila.
+ 4. Localiza o arquivo JPEG ou PNG criado há mais tempo.
+ 5. Gera uma legenda a partir do nome do arquivo.
+ 6. Monta uma URL pública de download do Google Drive.
+ 7. Envia essa URL e a legenda para a Graph API da Meta.
+ 8. Cria um container de mídia no Instagram.
+ 9. Aguarda cinco segundos para a Meta processar a imagem.
 10. Solicita a publicação do container.
 11. Move o arquivo da pasta de fila para a pasta de publicados.
 12. Retorna o nome do arquivo e o ID da mídia criada no Instagram.
@@ -187,7 +187,7 @@ O Pydantic usa `PublishPayload` para validar os dados enviados à função de pu
 Campos:
 
 | Campo | Tipo | Validação |
-|---|---|---|
+| --- | --- | --- |
 | `ig_user_id` | `str` | mínimo de três caracteres |
 | `image_url` | `HttpUrl` | deve ser uma URL HTTP válida |
 | `caption` | `str` | máximo de 2200 caracteres |
@@ -571,7 +571,7 @@ O agendamento no GitHub Actions não precisa usar `CRON_SECRET`, pois o workflow
 ## Variáveis de ambiente
 
 | Variável | Obrigatória | Uso |
-|---|---:|---|
+| --- | --- | --- |
 | `DRIVE_QUEUE_FOLDER_ID` | Sim | ID da pasta que contém as imagens pendentes |
 | `DRIVE_POSTED_FOLDER_ID` | Sim | ID da pasta que receberá os arquivos publicados |
 | `GOOGLE_SERVICE_ACCOUNT_JSON` | Sim | JSON completo da conta de serviço do Google |
@@ -802,7 +802,7 @@ O workflow do GitHub Actions já fornece um agendamento completo e não exige um
 O projeto fixa estas versões:
 
 | Dependência | Versão | Responsabilidade |
-|---|---|---|
+| --- | --- | --- |
 | `google-api-python-client` | `2.149.0` | acesso à API do Google Drive |
 | `google-auth` | `2.35.0` | autenticação da conta de serviço |
 | `pydantic` | `2.9.2` | validação dos dados de publicação |
@@ -1024,15 +1024,15 @@ Se necessário, o atraso de cinco segundos pode ser reduzido ou substituído por
 
 Sugestões organizadas por prioridade:
 
-1. adicionar testes unitários e testes de integração;
-2. completar `.env.example`;
-3. remover o arquivo `touch.txt` ou torná-lo documentação;
-4. implementar tratamento específico de erros;
-5. não retornar mensagens internas no endpoint público;
-6. adicionar retry com limite;
-7. registrar logs estruturados;
-8. incluir identificador da publicação no próprio arquivo ou em um banco;
-9. criar idempotência para evitar publicação duplicada;
+ 1. adicionar testes unitários e testes de integração;
+ 2. completar `.env.example`;
+ 3. remover o arquivo `touch.txt` ou torná-lo documentação;
+ 4. implementar tratamento específico de erros;
+ 5. não retornar mensagens internas no endpoint público;
+ 6. adicionar retry com limite;
+ 7. registrar logs estruturados;
+ 8. incluir identificador da publicação no próprio arquivo ou em um banco;
+ 9. criar idempotência para evitar publicação duplicada;
 10. separar serviços de Google, Instagram e orquestração;
 11. validar formato, proporção e tamanho da imagem;
 12. permitir legenda configurável por arquivo;
